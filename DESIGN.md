@@ -74,7 +74,7 @@ Las cuatro webs (y `/404`) comparten un motor de tema sin parpadeo ([ThemeInitSc
 
 - **Botón visible en todas las páginas:** ubicado en el header (tanto en escritorio como en móvil, `>= 44×44px`, con ícono Sol/Luna y estado accesible `aria-pressed`).
 - **Paletas oscuras dedicadas y verificadas WCAG 2.2 AA (`>= 4.8:1`):**
-  - **Bycode Studio (`/`):** Grafito plano `#0E1013` / `#16191F`, tinta `#F2F1EC` / `#B5BBC6`, botón cobalto `#2452EB`, enlaces `#8EB0FF`.
+  - **Bycode Studio (`/`):** Grafito plano `#0E1013` / `#16191F`, tinta `#F2F1EC` / `#B5BBC6`, botón cobalto `#3B6BF5`, enlaces `#8EB0FF`.
   - **Clínica Albor (`/demos/salud`):** Eucalipto nocturno `#0C1816` / `#132420`, tinta `#ECF4F1` / `#B0CFC6`, primario `#177E70`, acento `#72D6C5` / `#E2B078`.
   - **Estudio Surco (`/demos/profesional`):** Oscuro por defecto en basalto y carbón `#141312` / `#1B1917` con terracota `#E27952`; modo claro en piedra caliza `#F5F2EB` / `#EAE4D8` con terracota profunda `#A8431F`.
   - **Tostadero Bruma (`/demos/gastronomia`):** Espresso tostado `#17110D` / `#211813`, tinta crema `#FBF3E8` / `#D5C2AE`, caramelo `#BA4E1F` / `#F29B6B`, hoja pistacho `#2E5A38` / `#9AD3A5`.

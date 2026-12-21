@@ -22,7 +22,7 @@ const {
   noindex = false,
   preloadFonts = [],
   jsonLd,
-  themeColor = '#F5F4F0',
+  themeColor = '#111315',
 } = Astro.props;
 
 const cleanPath = canonicalPath === '/' ? '/' : canonicalPath.replace(/\/+$/, '');
@@ -41,7 +41,10 @@ const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 <meta name="robots" content={robotsContent} />
 <meta name="theme-color" content={themeColor} />
 <link rel="canonical" href={canonicalUrl} />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
 
 {preloadFonts.map((href) => (
   <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />

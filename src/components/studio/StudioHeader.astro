@@ -12,20 +12,25 @@ const headerInquiry = buildWhatsAppLink(buildGeneralInquiryMessage('Navegación 
   <div class="studio-container flex min-h-[72px] items-center justify-between gap-4">
     <a
       href="/"
-      class="inline-flex items-center gap-2.5 text-[var(--ink)] no-underline"
+      class="inline-flex shrink-0 items-center no-underline"
       aria-label="Bycode Studio — Inicio"
     >
-      <svg aria-hidden="true" width="30" height="30" viewBox="0 0 64 64" fill="none">
-        <rect width="64" height="64" rx="14" fill="var(--logo-bg)" />
-        <path
-          d="M18 18h15.5c5.8 0 9.5 3.1 9.5 7.7 0 3.3-2 5.7-5.2 6.6 4 .8 6.7 3.6 6.7 7.7 0 5.3-4.2 8.8-10.7 8.8H18V18zm8.2 11.7h6.2c2.4 0 3.8-1.1 3.8-3s-1.4-3-3.8-3h-6.2v6zm0 13.1h6.8c2.8 0 4.4-1.2 4.4-3.4s-1.6-3.4-4.4-3.4h-6.8v6.8z"
-          fill="var(--logo-ink)"
-        />
-        <rect x="46" y="42" width="7" height="7" rx="1.5" fill="var(--logo-dot)" />
-      </svg>
-      <span class="font-display text-lg font-bold tracking-tight">
-        Bycode <span class="text-[var(--primary-link)]">Studio</span>
-      </span>
+      <img
+        src="/brand/studio-horizontal-color.svg"
+        alt="Bycode Studio"
+        width="1120"
+        height="256"
+        class="studio-logo-light block h-8 w-auto"
+        decoding="async"
+      />
+      <img
+        src="/brand/studio-horizontal-on-dark.svg"
+        alt="Bycode Studio"
+        width="1120"
+        height="256"
+        class="studio-logo-dark h-8 w-auto"
+        decoding="async"
+      />
     </a>
 
     <nav aria-label="Navegación principal" class="hidden items-center gap-7 lg:flex">

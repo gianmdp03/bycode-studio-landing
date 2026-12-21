@@ -1,0 +1,32 @@
+<svg fill="#111315" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 256" width="1120" height="256" role="img" aria-labelledby="title"><title>Bycode Studio logo</title>
+  <title id="title">Bycode Studio — Horizontal Logo (Color)</title>
+  <g id="symbol" transform="translate(26, 26) scale(0.8)">
+    <path fill="#111315" fill-rule="evenodd"
+          d="M 72 16 H 184 A 56 56 0 0 1 240 72 V 184 A 56 56 0 0 1 184 240 H 72 A 56 56 0 0 1 16 184 V 72 A 56 56 0 0 1 72 16 Z
+             M 70 58 H 104 A 12 12 0 0 1 116 70 V 186 A 12 12 0 0 1 104 198 H 70 A 12 12 0 0 1 58 186 V 70 A 12 12 0 0 1 70 58 Z
+             M 142 136 H 186 A 12 12 0 0 1 198 148 V 186 A 12 12 0 0 1 186 198 H 142 A 12 12 0 0 1 130 186 V 148 A 12 12 0 0 1 142 136 Z"/>
+    <rect fill="#111315" x="130" y="58" width="68" height="62" rx="12"/>
+  </g>
+  <g id="wordmark" transform="translate(256, 12) scale(0.88)">
+    <g fill="#111315">
+      <path fill-rule="evenodd" d="M 0 72 H 38 A 26 26 0 0 1 38 124 H 0 Z M 16 86 H 35 A 12 12 0 0 1 35 110 H 16 Z"/>
+      <path fill-rule="evenodd" d="M 0 118 H 43 A 27 27 0 0 1 43 172 H 0 Z M 16 132 H 40 A 13 13 0 0 1 40 158 H 16 Z"/>
+      <path d="M 80 102 H 97 L 116 150 L 135 102 H 152 L 114 198 H 97 L 107 172 Z"/>
+      <path d="M 224.2 110.8 A 37 37 0 1 0 224.2 163.2 L 212.8 151.8 A 21 21 0 1 1 212.8 122.2 Z"/>
+      <path fill-rule="evenodd" d="M 278 100 A 37 37 0 1 1 277.99 100 Z M 278 116 A 21 21 0 1 0 278.01 116 Z"/>
+      <path fill-rule="evenodd" d="M 364 100 A 37 37 0 1 1 363.99 100 Z M 364 116 A 21 21 0 1 0 364.01 116 Z"/>
+      <rect x="385" y="72" width="16" height="100"/>
+      <path fill-rule="evenodd" d="M 492.4 143.5 A 37 37 0 1 0 482.2 163.2 L 470.8 151.8 A 21 21 0 0 1 436.2 143.5 Z M 436.2 130.5 A 21 21 0 0 1 475.8 130.5 Z"/>
+    </g>
+    <g fill="#111315" transform="translate(534, 0)">
+      <path d="M 60 88 A 34 34 0 0 0 31 72 C 13 72 2 83 2 98 C 2 114 14 122 33 127 C 46 130 50 135 50 144 C 50 153 42 159 31 159 C 19 159 10 153 5 144 L -8 154 C -1 166 13 174 31 174 C 52 174 66 161 66 143 C 66 126 55 117 34 112 C 22 109 18 105 18 97 C 18 90 23 86 32 86 C 40 86 46 90 49 97 Z"/>
+      <path d="M 94 80 H 110 V 102 H 128 V 116 H 110 V 150 A 8 8 0 0 0 118 158 H 128 V 172 H 114 A 20 20 0 0 1 94 152 V 116 H 82 V 102 H 94 Z"/>
+      <path d="M 148 102 H 164 V 140 A 15 15 0 0 0 196 140 V 102 H 212 V 172 H 196 V 161 A 28 28 0 0 1 148 142 Z"/>
+      <path fill-rule="evenodd" d="M 272 100 A 37 37 0 1 1 271.99 100 Z M 272 116 A 21 21 0 1 0 272.01 116 Z"/>
+      <rect x="293" y="72" width="16" height="100"/>
+      <rect x="330" y="102" width="16" height="70"/>
+      <circle cx="338" cy="79" r="10"/>
+      <path fill-rule="evenodd" d="M 402 100 A 37 37 0 1 1 401.99 100 Z M 402 116 A 21 21 0 1 0 402.01 116 Z"/>
+    </g>
+  </g>
+</svg>

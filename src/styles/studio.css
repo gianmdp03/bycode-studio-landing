@@ -74,9 +74,6 @@
   --wa-hover: #0D5531;
   --wa-text: #126B3F;
   --focus-ring: #1543E0;
-  --logo-bg: #111315;
-  --logo-ink: #F5F4F0;
-  --logo-dot: #1543E0;
 }
 
 /* Dark theme — Architectural Blueprint Graphite (all pairs verified WCAG AA >= 4.8:1) */
@@ -93,8 +90,8 @@
   --border: #2C323D;
   --border-subtle: #232832;
   --border-strong: #4A5466;
-  --primary-btn: #2452EB;
-  --primary-btn-hover: #1A43CE;
+  --primary-btn: #3B6BF5;
+  --primary-btn-hover: #2C5BE3;
   --primary-btn-ink: #FFFFFF;
   --primary-link: #8EB0FF;
   --primary-soft: #1B2747;
@@ -114,9 +111,20 @@
   --wa-hover: #126B3F;
   --wa-text: #6EE7A8;
   --focus-ring: #8EB0FF;
-  --logo-bg: #F2F1EC;
-  --logo-ink: #0E1013;
-  --logo-dot: #2452EB;
+}
+
+/* Official Bento Grid logo swap (no filter: invert()) */
+.studio-logo-light {
+  display: block;
+}
+.studio-logo-dark {
+  display: none;
+}
+:root[data-theme="dark"] .studio-logo-light {
+  display: none;
+}
+:root[data-theme="dark"] .studio-logo-dark {
+  display: block;
 }
 
 @layer base {
