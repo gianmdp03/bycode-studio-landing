@@ -4,7 +4,7 @@ import { siteConfig } from '@/config/site';
 import { studioContent } from '@/content/es/studio';
 ---
 
-<footer class="studio-dark border-t border-[var(--contrast-border)] bg-[var(--contrast-bg)] text-[var(--contrast-ink)]">
+<footer class="border-t border-[var(--contrast-border)] bg-[var(--contrast-bg)] text-[var(--contrast-ink)]">
   <div class="studio-container py-14 sm:py-16">
     <div class="grid grid-cols-1 gap-10 md:grid-cols-12">
       <div class="md:col-span-5">
@@ -14,11 +14,19 @@ import { studioContent } from '@/content/es/studio';
           aria-label="Bycode Studio — Inicio"
         >
           <img
+            src="/brand/studio-horizontal-color.svg"
+            alt="Bycode Studio"
+            width="1120"
+            height="256"
+            class="studio-logo-light block h-[34px] w-auto"
+            decoding="async"
+          />
+          <img
             src="/brand/studio-horizontal-on-dark.svg"
             alt="Bycode Studio"
             width="1120"
             height="256"
-            class="block h-[34px] w-auto"
+            class="studio-logo-dark h-[34px] w-auto"
             decoding="async"
           />
         </a>
@@ -28,7 +36,7 @@ import { studioContent } from '@/content/es/studio';
             href={siteConfig.corporateUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="font-medium text-white underline underline-offset-4 hover:text-[var(--contrast-link)]"
+            class="font-medium text-[var(--contrast-ink)] underline underline-offset-4 hover:text-[var(--contrast-link)]"
           >
             {siteConfig.companyName}
           </a>

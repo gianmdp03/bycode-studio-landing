@@ -63,12 +63,20 @@
   --btn-ink-bg: #111315;
   --btn-ink-text: #F5F4F0;
   --btn-ink-hover: #252A30;
-  --contrast-bg: #111315;
-  --contrast-surface: #1A1D21;
-  --contrast-ink: #F5F4F0;
-  --contrast-muted: #B4B8C0;
-  --contrast-border: rgba(255, 255, 255, 0.16);
-  --contrast-link: #8EB0FF;
+  --contrast-bg: #EAE8E1;
+  --contrast-surface: #FFFFFF;
+  --contrast-surface-soft: #F5F4F0;
+  --contrast-surface-hover: #E2DFD7;
+  --contrast-ink: #111315;
+  --contrast-body: #2E333B;
+  --contrast-muted: #4A4F57;
+  --contrast-border: #D4D1C8;
+  --contrast-border-strong: #B7B3A8;
+  --contrast-link: #1543E0;
+  --contrast-badge-bg: #EFECE4;
+  --contrast-badge-warn-bg: #FFF7ED;
+  --contrast-badge-warn-border: #FDBA74;
+  --contrast-badge-warn-ink: #9A3412;
   --accent-warn: #C2410C;
   --wa-bg: #126B3F;
   --wa-hover: #0D5531;
@@ -102,10 +110,18 @@
   --btn-ink-hover: #DCE0E8;
   --contrast-bg: #16191F;
   --contrast-surface: #1E222B;
+  --contrast-surface-soft: rgba(255, 255, 255, 0.06);
+  --contrast-surface-hover: rgba(255, 255, 255, 0.12);
   --contrast-ink: #F2F1EC;
+  --contrast-body: #D8DCE4;
   --contrast-muted: #B5BBC6;
   --contrast-border: #2E3542;
+  --contrast-border-strong: #4A5466;
   --contrast-link: #8EB0FF;
+  --contrast-badge-bg: rgba(255, 255, 255, 0.1);
+  --contrast-badge-warn-bg: rgba(245, 158, 11, 0.15);
+  --contrast-badge-warn-border: rgba(252, 211, 77, 0.4);
+  --contrast-badge-warn-ink: #FDE68A;
   --accent-warn: #FB923C;
   --wa-bg: #16844D;
   --wa-hover: #126B3F;
@@ -164,7 +180,7 @@
   }
 
   .studio-dark :focus-visible {
-    outline-color: #8EB0FF;
+    outline-color: var(--focus-ring);
   }
 
   a, button, summary, input, select, textarea {

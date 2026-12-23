@@ -24,7 +24,7 @@ const variantClasses: Record<string, string> = {
   aria-label="Cambiar entre modo claro y oscuro"
   title="Cambiar tema claro / oscuro"
   class:list={[
-    'motion-btn inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center gap-2 border px-3 text-xs font-semibold sm:text-sm',
+    'motion-btn inline-flex h-[44px] w-[44px] cursor-pointer items-center justify-center border',
     variantClasses[variant],
   ]}
 >
@@ -68,6 +68,4 @@ const variantClasses: Record<string, string> = {
     <path d="m6.34 17.66-1.41 1.41" />
     <path d="m19.07 4.93-1.41 1.41" />
   </svg>
-
-  <span data-theme-label class="hidden xl:inline">Modo oscuro</span>
 </button>

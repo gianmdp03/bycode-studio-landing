@@ -1,5 +1,6 @@
 ---
 import ThemeToggle from '@/components/common/ThemeToggle.astro';
+import WhatsAppIcon from '@/components/common/WhatsAppIcon.astro';
 import { studioContent } from '@/content/es/studio';
 import { buildGeneralInquiryMessage, buildWhatsAppLink } from '@/lib/whatsapp';
 
@@ -52,9 +53,10 @@ const headerInquiry = buildWhatsAppLink(buildGeneralInquiryMessage('Navegación 
           href={headerInquiry.url}
           target="_blank"
           rel="noopener noreferrer"
-          class="motion-btn hidden min-h-[44px] items-center rounded-lg bg-[var(--btn-ink-bg)] px-4 py-2 text-sm font-semibold text-[var(--btn-ink-text)] no-underline lg:inline-flex"
+          class="motion-btn hidden min-h-[44px] items-center gap-2 rounded-lg bg-[var(--btn-ink-bg)] px-4 py-2 text-sm font-semibold text-[var(--btn-ink-text)] no-underline lg:inline-flex"
         >
-          Consultar por WhatsApp
+          <WhatsAppIcon size={16} />
+          <span>Consultar por WhatsApp</span>
         </a>
       ) : (
         <a

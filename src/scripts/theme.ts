@@ -20,23 +20,18 @@ function getCurrentTheme(): ThemeMode {
 function syncToggleButtons(theme: ThemeMode): void {
   const isDark = theme === 'dark';
   document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((btn) => {
+    const labelText = isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro';
     btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
-    btn.setAttribute(
-      'aria-label',
-      isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'
-    );
+    btn.setAttribute('aria-label', labelText);
+    btn.setAttribute('title', labelText);
     const moon = btn.querySelector<SVGElement>('[data-theme-icon="moon"]');
     const sun = btn.querySelector<SVGElement>('[data-theme-icon="sun"]');
-    const label = btn.querySelector<HTMLElement>('[data-theme-label]');
 
     if (moon) {
       moon.classList.toggle('hidden', isDark);
     }
     if (sun) {
       sun.classList.toggle('hidden', !isDark);
-    }
-    if (label) {
-      label.textContent = isDark ? 'Modo claro' : 'Modo oscuro';
     }
   });
 }
