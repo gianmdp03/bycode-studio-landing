@@ -39,8 +39,7 @@ const teamImages = {
         </span>
         <span>
           <strong
-            transition:name="demo-brand-salud"
-            class="block font-display text-lg font-semibold leading-tight text-[var(--ink)]"
+              class="block font-display text-lg font-semibold leading-tight text-[var(--ink)]"
           >
             {saludContent.brandName}
           </strong>
@@ -150,7 +149,6 @@ const teamImages = {
 
           <div class="lg:col-span-6">
             <figure
-              transition:name="demo-media-salud"
               class="m-0 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--soft)]"
             >
               <Picture
@@ -546,8 +544,10 @@ const teamImages = {
 
   <script>
     import { validatePersonName, sanitizeText } from '@/lib/validation';
-    import { buildDemoInquiryMessage, buildWhatsAppLink } from '@/lib/whatsapp';
-    import { copyMessageToClipboard } from '@/scripts/whatsapp-fallback';
+    import { buildDemoInquiryMessage, buildWhatsAppLinkWithPhone } from '@/lib/whatsapp-core';
+    import { initCommonPageLifecycle } from '@/scripts/common-page';
+
+    initCommonPageLifecycle();
 
     let saludKeydownBound = false;
 
@@ -642,7 +642,7 @@ const teamImages = {
             ],
           });
 
-          const wa = buildWhatsAppLink(message, form.dataset.waNumber ?? '');
+          const wa = buildWhatsAppLinkWithPhone(message, form.dataset.waNumber ?? '');
           actionsEl.innerHTML = '';
           if (copyFeedback) copyFeedback.textContent = '';
 
@@ -662,6 +662,7 @@ const teamImages = {
               'motion-btn inline-flex min-h-[44px] cursor-pointer items-center rounded-lg bg-[var(--primary)] px-4 py-2 text-sm font-medium text-[var(--primary-ink)] hover:bg-[var(--primary-hover)]';
             btn.textContent = 'Copiar mensaje de consulta para Bycode Studio';
             btn.addEventListener('click', async () => {
+              const { copyMessageToClipboard } = await import('@/scripts/whatsapp-fallback');
               const ok = await copyMessageToClipboard(wa.message);
               if (copyFeedback) {
                 copyFeedback.textContent = ok
@@ -680,6 +681,6 @@ const teamImages = {
       }
     }
 
-    document.addEventListener('astro:page-load', initSaludPage);
+    initSaludPage();
   </script>
 </SaludLayout>

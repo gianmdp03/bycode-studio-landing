@@ -323,7 +323,7 @@ html[data-theme-transition="true"]::view-transition-new(root) {
   transition-delay: 0ms;
 }
 
-/* FAQ smooth CSS Grid accordion (native fallback without JS) */
+/* FAQ native <details> smooth disclosure animations (Zero JS) */
 details[data-faq] summary::-webkit-details-marker {
   display: none;
 }
@@ -335,24 +335,23 @@ details[data-faq] summary .faq-icon {
 details[data-faq][open] summary .faq-icon {
   transform: rotate(45deg);
 }
-details[data-faq][data-closing="true"] summary .faq-icon {
-  transform: rotate(0deg);
-}
-.faq-panel {
-  display: grid;
-  grid-template-rows: 1fr;
-  opacity: 1;
-  transition-property: grid-template-rows, opacity;
-  transition-duration: 280ms;
-  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-}
-.faq-panel-inner {
-  overflow: hidden;
-  min-height: 0;
-}
-.js-faq-ready details[data-faq]:not([data-expanded="true"]) .faq-panel {
-  grid-template-rows: 0fr;
-  opacity: 0;
+@supports (interpolate-size: allow-keywords) {
+  details[data-faq] {
+    interpolate-size: allow-keywords;
+  }
+  details[data-faq]::details-content {
+    opacity: 0;
+    block-size: 0;
+    overflow-y: clip;
+    transition:
+      content-visibility 260ms allow-discrete,
+      opacity 260ms cubic-bezier(0.22, 1, 0.36, 1),
+      block-size 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  details[data-faq][open]::details-content {
+    opacity: 1;
+    block-size: auto;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -367,7 +366,7 @@ details[data-faq][data-closing="true"] summary .faq-icon {
   .demo-preview-img,
   .demo-arrow,
   .estimator-option,
-  .faq-panel,
+  details[data-faq]::details-content,
   header[data-sticky-header]::before,
   .js-reveal-ready [data-reveal],
   details[data-faq] summary .faq-icon {

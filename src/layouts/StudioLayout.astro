@@ -1,5 +1,4 @@
 ---
-import { ClientRouter } from 'astro:transitions';
 import SeoHead from '@/components/common/SeoHead.astro';
 import ThemeInitScript from '@/components/common/ThemeInitScript.astro';
 import { siteConfig } from '@/config/site';
@@ -39,7 +38,6 @@ const {
       ]}
       jsonLd={jsonLd}
     />
-    <ClientRouter />
     <ThemeInitScript defaultTheme="light" />
   </head>
   <body>
@@ -123,7 +121,7 @@ const {
         });
       }
 
-      document.addEventListener('astro:page-load', initStudioInteractions);
+      initStudioInteractions();
     </script>
   </body>
 </html>

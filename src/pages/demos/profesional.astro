@@ -28,7 +28,6 @@ const rasterProjectImages = {
     <div class="pro-container flex min-h-[72px] items-center justify-between gap-4">
       <a href="#contenido-profesional" class="inline-flex items-baseline gap-2.5 text-[var(--ink)] no-underline">
         <span
-          transition:name="demo-brand-profesional"
           class="font-display text-2xl tracking-tight text-[var(--ink)]"
         >
           {profesionalContent.brandName}
@@ -125,7 +124,6 @@ const rasterProjectImages = {
         </div>
 
         <figure
-          transition:name="demo-media-profesional"
           class="mt-10 overflow-hidden rounded border border-[var(--border)] bg-[var(--surface)]"
         >
           <Picture
@@ -526,8 +524,10 @@ const rasterProjectImages = {
 
   <script>
     import { sanitizeText, validatePersonName } from '@/lib/validation';
-    import { buildDemoInquiryMessage, buildWhatsAppLink } from '@/lib/whatsapp';
-    import { copyMessageToClipboard } from '@/scripts/whatsapp-fallback';
+    import { buildDemoInquiryMessage, buildWhatsAppLinkWithPhone } from '@/lib/whatsapp-core';
+    import { initCommonPageLifecycle } from '@/scripts/common-page';
+
+    initCommonPageLifecycle();
 
     let proKeydownBound = false;
 
@@ -677,7 +677,7 @@ const rasterProjectImages = {
             ],
           });
 
-          const wa = buildWhatsAppLink(msg, form.dataset.waNumber ?? '');
+          const wa = buildWhatsAppLinkWithPhone(msg, form.dataset.waNumber ?? '');
           actionsEl.innerHTML = '';
           if (copyFeedback) copyFeedback.textContent = '';
 
@@ -697,6 +697,7 @@ const rasterProjectImages = {
               'motion-btn inline-flex min-h-[44px] cursor-pointer items-center rounded bg-[var(--accent-btn-bg)] px-4 py-2 text-sm font-semibold text-[var(--accent-btn-ink)] hover:bg-[var(--accent-btn-hover)]';
             btn.textContent = 'Copiar mensaje de demostración para Bycode Studio';
             btn.addEventListener('click', async () => {
+              const { copyMessageToClipboard } = await import('@/scripts/whatsapp-fallback');
               const ok = await copyMessageToClipboard(wa.message);
               if (copyFeedback) {
                 copyFeedback.textContent = ok
@@ -715,6 +716,6 @@ const rasterProjectImages = {
       }
     }
 
-    document.addEventListener('astro:page-load', initProfesionalPage);
+    initProfesionalPage();
   </script>
 </ProfesionalLayout>

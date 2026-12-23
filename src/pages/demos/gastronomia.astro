@@ -48,8 +48,7 @@ function formatPriceArs(price: number): string {
         </span>
         <span>
           <strong
-            transition:name="demo-brand-gastronomia"
-            class="block font-display text-lg font-bold leading-tight text-[var(--ink)]"
+              class="block font-display text-lg font-bold leading-tight text-[var(--ink)]"
           >
             {gastroContent.brandName}
           </strong>
@@ -150,7 +149,6 @@ function formatPriceArs(price: number): string {
 
           <div class="lg:col-span-6">
             <figure
-              transition:name="demo-media-gastronomia"
               class="m-0 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--warm)]"
             >
               <Picture
@@ -557,8 +555,10 @@ function formatPriceArs(price: number): string {
       validatePartySize,
       validatePersonName,
     } from '@/lib/validation';
-    import { buildDemoInquiryMessage, buildWhatsAppLink } from '@/lib/whatsapp';
-    import { copyMessageToClipboard } from '@/scripts/whatsapp-fallback';
+    import { buildDemoInquiryMessage, buildWhatsAppLinkWithPhone } from '@/lib/whatsapp-core';
+    import { initCommonPageLifecycle } from '@/scripts/common-page';
+
+    initCommonPageLifecycle();
 
     interface ViewTransitionLike {
       finished: Promise<void>;
@@ -774,7 +774,7 @@ function formatPriceArs(price: number): string {
             ],
           });
 
-          const wa = buildWhatsAppLink(message, form.dataset.waNumber ?? '');
+          const wa = buildWhatsAppLinkWithPhone(message, form.dataset.waNumber ?? '');
           actionsEl.innerHTML = '';
           if (copyFb) copyFb.textContent = '';
 
@@ -794,6 +794,7 @@ function formatPriceArs(price: number): string {
               'motion-btn inline-flex min-h-[44px] cursor-pointer items-center rounded-lg bg-[var(--secondary)] px-4 py-2 text-sm font-semibold text-[var(--secondary-ink)] hover:opacity-90';
             btn.textContent = 'Copiar mensaje de reserva demo para Bycode Studio';
             btn.addEventListener('click', async () => {
+              const { copyMessageToClipboard } = await import('@/scripts/whatsapp-fallback');
               const ok = await copyMessageToClipboard(wa.message);
               if (copyFb) {
                 copyFb.textContent = ok
@@ -812,6 +813,6 @@ function formatPriceArs(price: number): string {
       }
     }
 
-    document.addEventListener('astro:page-load', initGastronomiaPage);
+    initGastronomiaPage();
   </script>
 </GastronomiaLayout>

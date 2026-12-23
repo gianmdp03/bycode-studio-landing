@@ -17,27 +17,6 @@ function getCurrentTheme(): ThemeMode {
   return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
 }
 
-export function resolveTheme(defaultTheme?: string): ThemeMode {
-  try {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored === 'dark' || stored === 'light') {
-      return stored;
-    }
-  } catch {
-    // ignore storage errors in restricted contexts
-  }
-
-  if (
-    typeof window !== 'undefined' &&
-    window.matchMedia &&
-    window.matchMedia('(prefers-color-scheme: dark)').matches
-  ) {
-    return 'dark';
-  }
-
-  return defaultTheme === 'dark' ? 'dark' : 'light';
-}
-
 function syncToggleButtons(theme: ThemeMode): void {
   const isDark = theme === 'dark';
   document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((btn) => {
@@ -135,15 +114,7 @@ function toggleThemeWithTransition(btn: HTMLButtonElement): void {
 export function initThemeToggle(): void {
   if (typeof document === 'undefined') return;
 
-  const fallback = document.documentElement.dataset.defaultTheme;
-  const activeTheme =
-    document.documentElement.dataset.theme === 'dark' ||
-    document.documentElement.dataset.theme === 'light'
-      ? getCurrentTheme()
-      : resolveTheme(fallback);
-
-  document.documentElement.dataset.theme = activeTheme;
-  document.documentElement.style.colorScheme = activeTheme;
+  const activeTheme = getCurrentTheme();
   syncToggleButtons(activeTheme);
 
   document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((btn) => {
@@ -161,24 +132,6 @@ export function initThemeToggle(): void {
       if (evt.key === STORAGE_KEY && (evt.newValue === 'dark' || evt.newValue === 'light')) {
         applyTheme(evt.newValue, false);
       }
-    });
-
-    document.addEventListener('astro:before-swap', (evt) => {
-      const swapEvent = evt as Event & { newDocument?: Document };
-      const newDoc = swapEvent.newDocument;
-      if (!newDoc) return;
-      const newDefault = newDoc.documentElement.dataset.defaultTheme;
-      const theme = resolveTheme(newDefault);
-      newDoc.documentElement.dataset.theme = theme;
-      newDoc.documentElement.style.colorScheme = theme;
-    });
-
-    document.addEventListener('astro:after-swap', () => {
-      const newDefault = document.documentElement.dataset.defaultTheme;
-      const theme = resolveTheme(newDefault);
-      document.documentElement.dataset.theme = theme;
-      document.documentElement.style.colorScheme = theme;
-      syncToggleButtons(theme);
     });
   }
 }

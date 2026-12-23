@@ -1,5 +1,4 @@
 ---
-import { ClientRouter } from 'astro:transitions';
 import SeoHead from '@/components/common/SeoHead.astro';
 import ThemeInitScript from '@/components/common/ThemeInitScript.astro';
 import { siteConfig } from '@/config/site';
@@ -32,7 +31,6 @@ const {
         '/fonts/salud/lexend-latin.woff2',
       ]}
     />
-    <ClientRouter />
     <ThemeInitScript defaultTheme="light" />
   </head>
   <body>
@@ -44,11 +42,5 @@ const {
     </a>
 
     <slot />
-
-    <script>
-      import { initCommonPageLifecycle } from '@/scripts/common-page';
-
-      initCommonPageLifecycle();
-    </script>
   </body>
 </html>

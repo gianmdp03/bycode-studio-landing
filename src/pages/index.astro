@@ -3,7 +3,7 @@ import { Picture } from 'astro:assets';
 import StudioLayout from '@/layouts/StudioLayout.astro';
 import StudioHeader from '@/components/studio/StudioHeader.astro';
 import StudioFooter from '@/components/studio/StudioFooter.astro';
-import PriceEstimator from '@/components/islands/PriceEstimator';
+import PriceEstimator from '@/components/studio/PriceEstimator.astro';
 import { studioContent } from '@/content/es/studio';
 import { demosMeta } from '@/config/demos';
 import { pricingConfig } from '@/config/pricing';
@@ -394,7 +394,6 @@ const structuredData = [
               <a
                 href={demo.href}
                 aria-label={`Abrir demo interactiva de ${demo.brandName} (${demo.sector})`}
-                transition:name={`demo-media-${demo.id}`}
                 class="block overflow-hidden border-b border-[var(--border)] bg-[var(--surface-band)]"
               >
                 <Picture
@@ -417,7 +416,6 @@ const structuredData = [
               </div>
 
               <h3
-                transition:name={`demo-brand-${demo.id}`}
                 class="mt-3 px-6 font-display text-2xl font-bold text-[var(--ink)]"
               >
                 {demo.brandName}
@@ -462,7 +460,7 @@ const structuredData = [
         </div>
 
         <div class="mt-10">
-          <PriceEstimator client:visible />
+          <PriceEstimator />
 
           <noscript>
             <div class="mt-6 rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] p-6 text-sm text-[var(--ink)]">

@@ -1,8 +1,6 @@
-import { initSmoothAccordions } from '@/scripts/accordion';
 import { initScrollReveals } from '@/scripts/reveal';
 import { initStickyHeaders } from '@/scripts/sticky-header';
 import { initThemeToggle } from '@/scripts/theme';
-import { bindCopyMessageButtons } from '@/scripts/whatsapp-fallback';
 
 let bound = false;
 
@@ -10,8 +8,12 @@ function runCommonInit(): void {
   initThemeToggle();
   initScrollReveals();
   initStickyHeaders();
-  initSmoothAccordions();
-  bindCopyMessageButtons();
+
+  if (document.querySelector('[data-copy-message]')) {
+    void import('@/scripts/whatsapp-fallback').then(({ bindCopyMessageButtons }) => {
+      bindCopyMessageButtons();
+    });
+  }
 }
 
 export function initCommonPageLifecycle(): void {
@@ -19,5 +21,9 @@ export function initCommonPageLifecycle(): void {
   if (bound) return;
   bound = true;
 
-  document.addEventListener('astro:page-load', runCommonInit);
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', runCommonInit, { once: true });
+  } else {
+    runCommonInit();
+  }
 }

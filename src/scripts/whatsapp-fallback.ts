@@ -21,7 +21,8 @@ export async function copyMessageToClipboard(message: string): Promise<boolean> 
     textarea.style.pointerEvents = 'none';
     document.body.appendChild(textarea);
     textarea.select();
-    const ok = document.execCommand('copy');
+    const legacyExec = (document as Document & { execCommand?: (cmd: string) => boolean }).execCommand;
+    const ok = typeof legacyExec === 'function' ? legacyExec.call(document, 'copy') : false;
     document.body.removeChild(textarea);
     return ok;
   } catch {

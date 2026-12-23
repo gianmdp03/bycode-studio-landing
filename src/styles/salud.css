@@ -215,29 +215,28 @@ details[data-faq] summary .faq-chevron {
 details[data-faq][open] summary .faq-chevron {
   transform: rotate(180deg);
 }
-details[data-faq][data-closing="true"] summary .faq-chevron {
-  transform: rotate(0deg);
-}
-.faq-panel {
-  display: grid;
-  grid-template-rows: 1fr;
-  opacity: 1;
-  transition-property: grid-template-rows, opacity;
-  transition-duration: 280ms;
-  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-}
-.faq-panel-inner {
-  overflow: hidden;
-  min-height: 0;
-}
-.js-faq-ready details[data-faq]:not([data-expanded="true"]) .faq-panel {
-  grid-template-rows: 0fr;
-  opacity: 0;
+@supports (interpolate-size: allow-keywords) {
+  details[data-faq] {
+    interpolate-size: allow-keywords;
+  }
+  details[data-faq]::details-content {
+    opacity: 0;
+    block-size: 0;
+    overflow-y: clip;
+    transition:
+      content-visibility 260ms allow-discrete,
+      opacity 260ms cubic-bezier(0.22, 1, 0.36, 1),
+      block-size 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  details[data-faq][open]::details-content {
+    opacity: 1;
+    block-size: auto;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .motion-btn,
-  .faq-panel,
+  details[data-faq]::details-content,
   .js-reveal-ready [data-reveal],
   details[data-faq] summary .faq-chevron {
     transition-duration: 1ms !important;
